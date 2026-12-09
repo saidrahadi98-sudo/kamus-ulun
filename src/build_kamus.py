@@ -2,18 +2,53 @@
 
 Every file speaker/kata_kuala_*.xlsx is read (sheet "Kata"). Run it again after each new batch.
 Nothing here is guessed: the speaker's answers are copied, and every doubtful row is flagged.
+The speaker speaks Kuala only, so "hulu" or "both" is never decided from this speaker's answers.
 """
 import glob
 import pandas as pd
 
 DIALEK_OK = {"kuala", "hulu", "both"}
+FOLLOWUP = "penutur Kuala, jawaban lanjutan lewat pemilik proyek 2026-12-10"
 
-# Manual corrections where the speaker's answer is clear but did not fit the columns.
-# Every entry says where it comes from, so it can be checked later.
+# Corrections from the speaker's follow-up answers, relayed by the project owner.
+# "contoh_tidak_dikenal" = the word in the Hulu example sentence that the speaker did not know.
+# Rows with that field filled must not show their Hulu example in the bot.
 OVERRIDES = {
-    # speaker note: asa is closer to "rasa" (hasa ulun lain pang = rasaku lain pang); my draft "satu" was wrong
-    "asa": {"indonesia": "rasa", "verified": "yes"},
+    "asa":    {"indonesia": "rasa", "dialek": "kuala", "verified": "yes",
+               "catatan": "Penutur: asa lebih ke arah 'rasa' (hasa ulun lain pang = rasaku lain pang). Tebakan awal 'satu' salah."},
+    "aku":    {"indonesia": "aku / saya", "dialek": "bukan kuala", "verified": "yes",
+               "catatan": "Penutur: bukan bentuk Kuala. Pakai ulun (sopan) atau unda (kasar/ramah, ke orang yang sudah dikenal, mis. teman)."},
+    "ka":     {"indonesia": "ke", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "ahtrit",
+               "catatan": "Dipakai di Kuala."},
+    "handak": {"indonesia": "mau", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "awal",
+               "catatan": "Dipakai di Kuala."},
+    "haja":   {"indonesia": "saja", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "andi",
+               "catatan": "Kadang 'aja', kadang 'haja'; keduanya benar dan dipakai di Kuala."},
+    "kami":   {"indonesia": "kami", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "baandup",
+               "catatan": "Sama dengan bahasa Indonesia; dipakai di Kuala."},
+    "pada":   {"indonesia": "pada / dari", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "tacakah",
+               "catatan": "Dipakai di Kuala."},
+    "tadi":   {"indonesia": "tadi", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "bakuling",
+               "catatan": "Kata Indonesia yang dipakai bercampur dengan Kuala."},
+    "katuju": {"indonesia": "suka", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "mambanjur",
+               "catatan": "Dipakai di Kuala."},
+    "rumah":  {"dialek": "kuala", "verified": "yes",
+               "catatan": "Penutur: kata Indonesia, tidak ada kata Banjar lain atau sama saja."},
+    # still open: the speaker did not answer these yet
+    "jangan": {"catatan": "Penutur: lebih mirip bahasa Indonesia. Belum jelas apakah dipakai di Kuala."},
+    "mama":   {"contoh_tidak_dikenal": "maarun",
+               "catatan": "Penutur memakai 'uma' di kalimat Kuala (mama = uma). Belum jelas apakah 'mama' sendiri dipakai di Kuala."},
+    "nintu":  {"contoh_tidak_dikenal": "andi",
+               "catatan": "Penutur tidak mengenal kata ini. Untuk 'itu' penutur memakai 'ngitu'."},
 }
+
+# New entries the speaker gave in the follow-up.
+ADDITIONS = [
+    {"banjar": "unda", "indonesia": "saya / aku", "dialek": "kuala", "verified": "yes",
+     "catatan": "Penutur: kasar/ramah, dipakai ke orang yang sudah dikenal (mis. teman). Bentuk sopan: ulun."},
+    {"banjar": "ngitu", "indonesia": "itu", "dialek": "kuala", "verified": "yes",
+     "catatan": "Penutur: kadang dipakai dalam percakapan akrab dengan orang yang dikenal (mis. teman). Mungkin sama dengan 'ngintu' di korpus Hulu (belum dikonfirmasi)."},
+]
 
 def clean(v):
     v = "" if pd.isna(v) else str(v).strip()
@@ -22,13 +57,13 @@ def clean(v):
 rows = []
 for path in sorted(glob.glob("speaker/kata_kuala_*.xlsx")):
     sheet = pd.read_excel(path, sheet_name="Kata", dtype=str).fillna("")
+    fname = path.replace("\\", "/").split("/")[-1]
     for _, r in sheet.iterrows():
         word = clean(r["banjar"]).lower()
         if not word:
             continue
         ab = clean(r["arti_benar"]).lower()
         dialek_raw = clean(r["dialek"]).lower()
-        fix = clean(r["arti_yang_benar"])
         form = clean(r["bentuk_kuala"])
         note = clean(r["catatan"])
 
@@ -38,36 +73,43 @@ for path in sorted(glob.glob("speaker/kata_kuala_*.xlsx")):
 
         if dialek_raw in DIALEK_OK:
             dialek = dialek_raw
-        elif dialek_raw == "indonesia":      # speaker: same as Indonesian, no separate Banjarnese word
-            dialek = "both"
-            note = (note + " | Catatan penutur: sama dengan bahasa Indonesia").strip(" |")
+        elif dialek_raw == "indonesia":      # speaker: an Indonesian word, used in Kuala speech
+            dialek = "kuala"
         else:
             dialek = "tidak tahu"
 
         indonesia = clean(r["saran_arti_AI"]) if ab == "ya" else ""
         verified = "yes" if (ab == "ya" and dialek in {"kuala", "both"}) else "no"
-        perlu_cek = "no" if verified == "yes" else "yes"
 
         row = {
             "banjar": word, "indonesia": indonesia, "dialek": dialek, "verified": verified,
             "bentuk_kuala": bentuk, "contoh_kuala": contoh_kuala,
             "contoh_hulu": clean(r["contoh_banjar"]), "contoh_indonesia": clean(r["contoh_indonesia"]),
-            "catatan": note, "perlu_cek": perlu_cek,
-            "source": "Hulu corpus (Mendeley, CC BY 4.0) + speaker check: " + path.replace("\\", "/").split("/")[-1],
+            "contoh_tidak_dikenal": "", "catatan": note, "perlu_cek": "",
+            "source": "Hulu corpus (Mendeley, CC BY 4.0) + speaker check: " + fname,
         }
         if word in OVERRIDES:
             row.update(OVERRIDES[word])
-            row["perlu_cek"] = "no" if row["verified"] == "yes" else "yes"
+            row["source"] += " + " + FOLLOWUP
+        row["perlu_cek"] = "no" if row["verified"] == "yes" else "yes"
         rows.append(row)
 
+for a in ADDITIONS:
+    row = {"bentuk_kuala": "", "contoh_kuala": "", "contoh_hulu": "", "contoh_indonesia": "",
+           "contoh_tidak_dikenal": "", "perlu_cek": "no", "source": FOLLOWUP}
+    row.update(a)
+    rows.append(row)
+
 df = pd.DataFrame(rows).drop_duplicates(subset="banjar", keep="last")
-df.to_csv("data/kamus.csv", index=False, encoding="utf-8-sig")
+cols = ["banjar", "indonesia", "dialek", "verified", "bentuk_kuala", "contoh_kuala", "contoh_hulu",
+        "contoh_indonesia", "contoh_tidak_dikenal", "catatan", "perlu_cek", "source"]
+df[cols].to_csv("data/kamus.csv", index=False, encoding="utf-8-sig")
 
 print("words:", len(df))
-print("verified (meaning checked, Kuala or both):", int((df["verified"] == "yes").sum()))
+print("verified:", int((df["verified"] == "yes").sum()))
 print("need a second look:", int((df["perlu_cek"] == "yes").sum()))
 print("dialect:", df["dialek"].value_counts().to_dict())
 print()
-print("words to ask the speaker about:")
+print("words still to ask the speaker about:")
 for _, r in df[df["perlu_cek"] == "yes"].iterrows():
-    print("-", r["banjar"], "| dialek:", r["dialek"], "|", r["catatan"][:90])
+    print("-", r["banjar"], "|", r["catatan"][:100])

@@ -34,6 +34,7 @@ OVERRIDES = {
                "catatan": "Dipakai di Kuala."},
     "rumah":  {"dialek": "kuala", "verified": "yes",
                "catatan": "Penutur: kata Indonesia, tidak ada kata Banjar lain atau sama saja."},
+    "banar":  {"catatan": "Penutur: artinya bisa 'sekali' atau 'benar', tergantung kata yang dipakai."},
     # second follow-up (2026-12-14), relayed by the project owner
     "jangan": {"indonesia": "jangan", "dialek": "kuala", "verified": "yes",
                "catatan": "Penutur: kata Indonesia; boleh dipakai di Kuala maupun di tempat lain."},
@@ -49,6 +50,12 @@ ADDITIONS = [
      "catatan": "Penutur: kasar/ramah, dipakai ke orang yang sudah dikenal (mis. teman). Bentuk sopan: ulun."},
     {"banjar": "ngitu", "indonesia": "itu", "dialek": "kuala", "verified": "yes",
      "catatan": "Penutur: kadang dipakai dalam percakapan akrab dengan orang yang dikenal (mis. teman). Penutur tidak mengenal 'ngintu' / 'nintu', jadi dianggap kata berbeda."},
+    {"banjar": "bungas", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",
+     "catatan": "Salah satu kata untuk 'cantik'; sinonim: bengkeng, langkar."},
+    {"banjar": "bengkeng", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",
+     "catatan": "Salah satu kata untuk 'cantik'; sinonim: bungas, langkar."},
+    {"banjar": "langkar", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",
+     "catatan": "Salah satu kata untuk 'cantik'; sinonim: bungas, bengkeng."},
 ]
 
 def clean(v):
@@ -98,7 +105,7 @@ for path in sorted(glob.glob("speaker/kata_kuala_*.xlsx")):
             "banjar": word, "indonesia": indonesia, "dialek": dialek, "verified": verified,
             "bentuk_kuala": bentuk, "contoh_kuala": contoh_kuala,
             "contoh_hulu": clean(r["contoh_banjar"]), "contoh_indonesia": clean(r["contoh_indonesia"]),
-            "contoh_tidak_dikenal": unknown, "catatan": note, "perlu_cek": "",
+            "contoh_tidak_dikenal": unknown, "catatan": "", "catatan_penutur": note, "perlu_cek": "",
             "source": "Hulu corpus (Mendeley, CC BY 4.0) + speaker check: " + fname,
         }
         if word in OVERRIDES:
@@ -115,7 +122,7 @@ for a in ADDITIONS:
 
 df = pd.DataFrame(rows).drop_duplicates(subset="banjar", keep="last")
 cols = ["banjar", "indonesia", "dialek", "verified", "bentuk_kuala", "contoh_kuala", "contoh_hulu",
-        "contoh_indonesia", "contoh_tidak_dikenal", "catatan", "perlu_cek", "source"]
+        "contoh_indonesia", "contoh_tidak_dikenal", "catatan", "catatan_penutur", "perlu_cek", "source"]
 df[cols].to_csv("data/kamus.csv", index=False, encoding="utf-8-sig")
 
 print("words:", len(df))

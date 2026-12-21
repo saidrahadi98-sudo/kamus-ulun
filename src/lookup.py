@@ -84,6 +84,12 @@ def format_answer(result):
                 line += f"\nCatatan: {e['catatan']}"
             parts.append(line)
             continue
+        if e["dialek"] == "indonesia":
+            line = f"**{e['banjar']}** adalah kata bahasa Indonesia ({e['indonesia']}), bukan kata khas Banjar (menurut penutur Kuala)."
+            if e["catatan"] and not e["catatan"].startswith("Penutur: kata bahasa Indonesia"):
+                line += f"\nCatatan: {e['catatan']}"
+            parts.append(line)
+            continue
         if e["dialek"] == "bukan kuala":
             line = f"**{e['banjar']}** ({e['indonesia']}) bukan bentuk Kuala."
         else:

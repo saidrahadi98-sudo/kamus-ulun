@@ -88,7 +88,7 @@ for path in sorted(glob.glob("speaker/kata_kuala_*.xlsx")):
         if dialek_raw in DIALEK_OK:
             dialek = dialek_raw
         elif dialek_raw == "indonesia":      # speaker: an Indonesian word, used in Kuala speech
-            dialek = "kuala"
+            dialek = "indonesia"
         else:
             dialek = "tidak tahu"
 
@@ -99,7 +99,7 @@ for path in sorted(glob.glob("speaker/kata_kuala_*.xlsx")):
             indonesia = fix
         else:
             indonesia = ""
-        verified = "yes" if (indonesia and dialek in {"kuala", "both"}) else "no"
+        verified = "yes" if (indonesia and dialek in {"kuala", "both", "indonesia"}) else "no"
 
         row = {
             "banjar": word, "indonesia": indonesia, "dialek": dialek, "verified": verified,

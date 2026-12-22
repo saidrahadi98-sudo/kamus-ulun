@@ -14,7 +14,7 @@ import pandas as pd
 KAMUS_PATH = Path(__file__).resolve().parent.parent / "data" / "kamus.csv"
 
 # Spelling variants that the speaker confirmed (haja is sometimes written aja).
-VARIANTS = {"aja": "haja"}
+VARIANTS = {"aja": "haja", "bejalan": "bajalan"}
 
 _kamus = None
 

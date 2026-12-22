@@ -43,6 +43,7 @@ OVERRIDES = {
     "nintu":  {"contoh_tidak_dikenal": "andi", "perlu_cek": "no",
                "catatan": "Penutur belum yakin dengan 'nintu'. Bentuk yang dikenal penutur untuk 'itu': ngitu / ngintu."},
     # third round (2026-12-22): the owner (a native Kuala speaker) answered directly
+    "bajalan": {"catatan": "Penutur: kadang diucapkan 'bejalan' (pengaruh bahasa Indonesia)."},
     "nitu":   {"catatan": "Penutur: 'nitu' sama dengan 'ngitu' / 'ngintu' (itu)."},
     "ngini":  {"catatan": "Penutur: 'ng' ditambahkan di depan, seperti 'ngitu' dari 'itu'."},
     "uma":    {"catatan": "Penutur: panggilan anak untuk ibu; 'mama' juga dipakai."},

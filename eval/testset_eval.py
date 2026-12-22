@@ -109,6 +109,18 @@ for s in kal["kalimat"]:
     tot += len(toks); cov += sum(ok); full += all(ok)
 print()
 
+def corpus_counts(path, columns):
+    path = ROOT / path
+    if not path.exists():
+        return None
+    df = pd.read_csv(path, dtype=str).fillna("")
+    c = {}
+    for col in columns:
+        for line in df[col]:
+            for t in re.findall(r"[a-z']+", line.lower()):
+                c[t] = c.get(t, 0) + 1
+    return c
+
 hulu = corpus_counts("data/raw/hulu_clean.csv", ["bjn_hulu"])
 palui = corpus_counts("data/raw/palui_train.csv", ["banjar"])
 in_hulu = in_palui = None

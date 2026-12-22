@@ -41,7 +41,13 @@ OVERRIDES = {
     "mama":   {"indonesia": "mama / ibu (panggilan anak)", "dialek": "kuala", "verified": "yes", "contoh_tidak_dikenal": "maarun",
                "catatan": "Penutur: sebagian anak memanggil ibu 'mama'; orang Banjar yang kental memakai 'uma'."},
     "nintu":  {"contoh_tidak_dikenal": "andi", "perlu_cek": "no",
-               "catatan": "Penutur Kuala tidak mengenal 'nintu' / 'ngintu'. Untuk 'itu' penutur memakai 'ngitu'."},
+               "catatan": "Penutur belum yakin dengan 'nintu'. Bentuk yang dikenal penutur untuk 'itu': ngitu / ngintu."},
+    # third round (2026-12-22): the owner (a native Kuala speaker) answered directly
+    "nitu":   {"catatan": "Penutur: 'nitu' sama dengan 'ngitu' / 'ngintu' (itu)."},
+    "ngini":  {"catatan": "Penutur: 'ng' ditambahkan di depan, seperti 'ngitu' dari 'itu'."},
+    "uma":    {"catatan": "Penutur: panggilan anak untuk ibu; 'mama' juga dipakai."},
+    "lalu":   {"catatan": "Penutur: dipakai setelah kata sifat, mis. 'ganal lalu' = besar sekali."},
+
 }
 
 # New entries the speaker gave in the follow-up.
@@ -49,7 +55,7 @@ ADDITIONS = [
     {"banjar": "unda", "indonesia": "saya / aku", "dialek": "kuala", "verified": "yes",
      "catatan": "Penutur: kasar/ramah, dipakai ke orang yang sudah dikenal (mis. teman). Bentuk sopan: ulun."},
     {"banjar": "ngitu", "indonesia": "itu", "dialek": "kuala", "verified": "yes",
-     "catatan": "Penutur: kadang dipakai dalam percakapan akrab dengan orang yang dikenal (mis. teman). Penutur tidak mengenal 'ngintu' / 'nintu', jadi dianggap kata berbeda."},
+     "catatan": "Penutur: kadang dipakai dalam percakapan akrab dengan orang yang dikenal (mis. teman). Bentuk lain: ngintu."},
     {"banjar": "bungas", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",
      "catatan": "Salah satu kata untuk 'cantik'; sinonim: bengkeng, langkar."},
     {"banjar": "bengkeng", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",

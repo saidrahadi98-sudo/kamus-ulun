@@ -45,7 +45,7 @@ def find(word):
                 return {"status": "found", "word": w, "entries": rows.to_dict("records"), "suggestions": []}
 
     # not found: suggest similar words (typos), at most 3
-    close = difflib.get_close_matches(w, list(kamus["banjar"]), n=3, cutoff=0.75)
+    close = difflib.get_close_matches(w, list(kamus["banjar"]), n=3, cutoff=0.8)
     status = "suggest" if close else "not_found"
     return {"status": status, "word": w, "entries": [], "suggestions": close}
 
@@ -72,8 +72,14 @@ def format_answer(result):
         return (f"Kata **{result['word']}** belum ada di kamus ini. "
                 "Kamus ini hanya berisi kata yang sudah dicek penutur Kuala, jadi saya tidak menebak.")
     if result["status"] == "suggest":
-        options = ", ".join(f"**{s}**" for s in result["suggestions"])
-        return f"Kata **{result['word']}** belum ada di kamus ini. Maksudmu: {options}?"
+        parts = []
+        for s in result["suggestions"]:
+            k = load()
+            ents = k[k["banjar"] == s]
+            arti = ents.iloc[0]["indonesia"] if len(ents) else ""
+            parts.append(f"**{s}** ({arti})" if arti else f"**{s}**")
+        options = ", ".join(parts)
+        return f"Kata **{result['word']}** belum ada di kamus ini. Maksudmu: {options}? (Ini hanya tebakan ejaan, belum tentu artinya sama.)"
 
     parts = []
     for e in result["entries"]:
@@ -105,8 +111,11 @@ def format_answer(result):
 
 if __name__ == "__main__":
     print("Kamus Ulun. Ketik satu kata, Enter untuk mencari. Kosongkan lalu Enter untuk keluar.")
-    while True:
-        text = input("\nKata: ").strip()
-        if not text:
-            break
-        print(format_answer(find(text)))
+    try:
+        while True:
+            text = input("\nKata: ").strip()
+            if not text:
+                break
+            print(format_answer(find(text)))
+    except (KeyboardInterrupt, EOFError):
+        print("\nSampai jumpa.")

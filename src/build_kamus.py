@@ -46,7 +46,8 @@ OVERRIDES = {
     "nitu":   {"catatan": "Penutur: 'nitu' sama dengan 'ngitu' / 'ngintu' (itu)."},
     "ngini":  {"catatan": "Penutur: 'ng' ditambahkan di depan, seperti 'ngitu' dari 'itu'."},
     "uma":    {"catatan": "Penutur: panggilan anak untuk ibu; 'mama' juga dipakai."},
-    "lalu":   {"catatan": "Penutur: dipakai setelah kata sifat, mis. 'ganal lalu' = besar sekali."},
+    "lalu":   {"contoh_kuala": "nyaman lalu",
+                "catatan": "Penutur: dipakai setelah kata sifat, mis. 'nyaman lalu' = enak sekali."},
 
 }
 

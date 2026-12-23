@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamus Ulun</title>
+<meta name="description" content="Kamus bahasa Banjar dialek Kuala. Hanya berisi kata yang sudah dicek penutur asli, dan berkata jujur kalau tidak tahu.">
+<style>
+  :root {
+    --bg: #faf6ee; --card: #ffffff; --ink: #2b2620; --muted: #6f6659; --line: #e6dccb;
+    --accent: #1f6f5c; --accent-ink: #ffffff; --warn-bg: #fff4d6; --warn-ink: #6a4b00; --chip: #efe7d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16130f; --card: #201c16; --ink: #f1eadc; --muted: #b0a592; --line: #38311f;
+      --accent: #4fb89d; --accent-ink: #0d1a16; --warn-bg: #3a2f10; --warn-ink: #f3d488; --chip: #2d271c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16130f; --card: #201c16; --ink: #f1eadc; --muted: #b0a592; --line: #38311f;
+    --accent: #4fb89d; --accent-ink: #0d1a16; --warn-bg: #3a2f10; --warn-ink: #f3d488; --chip: #2d271c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .tag { color: var(--muted); margin: 0 0 22px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 14px;
+    border-radius: 999px; font: inherit; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .tabs button:focus-visible, input:focus-visible, textarea:focus-visible, .go:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .panel { display: none; } .panel.on { display: block; }
+  .row { display: flex; gap: 8px; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  textarea { min-height: 84px; resize: vertical; }
+  .go { border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600;
+    padding: 0 18px; border-radius: 12px; cursor: pointer; }
+  .hint { color: var(--muted); font-size: .9rem; margin: 8px 2px 0; }
+  .out { margin-top: 18px; display: grid; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .card .w { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; }
+  .badge { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 999px; background: var(--chip);
+    color: var(--muted); margin-left: 8px; vertical-align: middle; }
+  .badge.ok { background: var(--accent); color: var(--accent-ink); }
+  .note { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+  .ex { margin-top: 6px; font-size: .95rem; }
+  .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 12px 14px; }
+  ul.words { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  ul.words li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  ul.words li.unk { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+  .sum { margin-top: 12px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 480px) { h1 { font-size: 1.8rem; } .row { flex-direction: column; } .go { padding: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kamus Ulun</h1>
+  <p class="tag">Kamus bahasa Banjar dialek Kuala. Hanya berisi kata yang sudah dicek penutur asli, dan berkata jujur kalau tidak tahu.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="cari">Cari kata</button>
+    <button role="tab" aria-selected="false" data-tab="kalimat">Jelaskan kalimat</button>
+    <button role="tab" aria-selected="false" data-tab="daftar">Daftar kata</button>
+  </div>
+
+  <section id="cari" class="panel on">
+    <form class="row" id="f-cari">
+      <input id="q" type="text" autocomplete="off" autocapitalize="none" placeholder="Ketik satu kata, mis. handak" aria-label="Kata Banjar">
+      <button class="go" type="submit">Cari</button>
+    </form>
+    <p class="hint">Contoh: handak, ulun, bajalan, situ</p>
+    <div class="out" id="o-cari" aria-live="polite"></div>
+  </section>
+
+  <section id="kalimat" class="panel">
+    <form id="f-kalimat">
+      <textarea id="s" placeholder="Ketik satu kalimat Banjar, mis. Ulun handak bajalan" aria-label="Kalimat Banjar"></textarea>
+      <p style="margin:10px 0 0"><button class="go" type="submit" style="padding:12px 18px">Jelaskan</button></p>
+    </form>
+    <p class="hint">Hasilnya per kata dari kamus ini. Di situs ini tidak ada AI; versi dengan kalimat Indonesia yang lebih alami ada di bot Discord.</p>
+    <div class="out" id="o-kalimat" aria-live="polite"></div>
+  </section>
+
+  <section id="daftar" class="panel">
+    <input id="filter" type="text" autocomplete="off" placeholder="Saring daftar (kata Banjar atau artinya)" aria-label="Saring daftar kata">
+    <div id="o-daftar"></div>
+  </section>
+
+  <footer>
+    <p><strong>Tentang data.</strong> Setiap arti di sini sudah dicek oleh seorang penutur asli dialek Kuala (penulis kamus ini). Belum ada pemeriksaan kedua oleh orang lain, jadi anggap ini kamus kecil yang sedang tumbuh, bukan acuan resmi. Kata awal berasal dari korpus Hulu–Indonesia (Mendeley Data, CC BY 4.0), tetapi tidak ada kata yang dianggap Kuala sebelum penutur mengonfirmasinya.</p>
+    <p>Kode, hasil evaluasi, dan daftar sumber: <a href="https://github.com/saidrahadi98-sudo/kamus-ulun">GitHub</a>.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+let DATA = { variants: {}, words: [] };
+
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const normalize = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
+const tokens = (t) => t.toLowerCase().match(/[a-z']+/g) || [];
+
+/* ---- same similarity measure as Python's difflib (Ratcliff/Obershelp), so web and bot agree ---- */
+function longestMatch(a, b, alo, ahi, blo, bhi) {
+  let besti = alo, bestj = blo, bestsize = 0, j2len = {};
+  for (let i = alo; i < ahi; i++) {
+    const newj2len = {};
+    for (let j = blo; j < bhi; j++) {
+      if (a[i] === b[j]) {
+        const k = (j2len[j - 1] || 0) + 1;
+        newj2len[j] = k;
+        if (k > bestsize) { besti = i - k + 1; bestj = j - k + 1; bestsize = k; }
+      }
+    }
+    j2len = newj2len;
+  }
+  return [besti, bestj, bestsize];
+}
+function matchTotal(a, b, alo, ahi, blo, bhi) {
+  if (alo >= ahi || blo >= bhi) return 0;
+  const [i, j, k] = longestMatch(a, b, alo, ahi, blo, bhi);
+  if (!k) return 0;
+  return k + matchTotal(a, b, alo, i, blo, j) + matchTotal(a, b, i + k, ahi, j + k, bhi);
+}
+function ratio(a, b) {
+  const t = a.length + b.length;
+  return t ? (2 * matchTotal(a, b, 0, a.length, 0, b.length)) / t : 1;
+}
+
+/* ---- lookup, mirrors src/lookup.py ---- */
+function find(raw) {
+  const w = normalize(raw);
+  if (!w) return { status: "empty", word: raw, entries: [], suggestions: [] };
+  for (const cand of [w, DATA.variants[w]]) {
+    if (!cand) continue;
+    const rows = DATA.words.filter((e) => e.banjar === cand);
+    if (rows.length) return { status: "found", word: w, entries: rows, suggestions: [] };
+  }
+  const names = [...new Set(DATA.words.map((e) => e.banjar))];
+  const close = names.map((n) => [ratio(w, n), n]).filter(([s]) => s >= 0.8)
+    .sort((x, y) => y[0] - x[0] || (x[1] < y[1] ? 1 : -1)).slice(0, 3).map(([, n]) => n);
+  return { status: close.length ? "suggest" : "not_found", word: w, entries: [], suggestions: close };
+}
+function meaningOf(word) {
+  const e = DATA.words.find((x) => x.banjar === word);
+  return e && e.verified === "yes" ? e.indonesia : "";
+}
+function exampleOf(e) {
+  if (e.contoh_kuala) {
+    return tokens(e.contoh_kuala).includes(e.banjar) ? `Contoh (Kuala): ${e.contoh_kuala}` : "";
+  }
+  if (e.contoh_hulu && !e.contoh_tidak_dikenal) {
+    return `Contoh (dari data dialek Hulu): ${e.contoh_hulu} = ${e.contoh_indonesia}`;
+  }
+  return "";
+}
+
+function renderWord(r) {
+  if (r.status === "empty") return `<div class="warn">Tulis satu kata Banjar yang ingin dicari.</div>`;
+  if (r.status === "not_found") {
+    return `<div class="warn">${bold(`Kata **${r.word}** belum ada di kamus ini. Kamus ini hanya berisi kata yang sudah dicek penutur Kuala, jadi saya tidak menebak.`)}</div>`;
+  }
+  if (r.status === "suggest") {
+    const opts = r.suggestions.map((s) => { const m = meaningOf(s); return `**${s}**${m ? ` (${m})` : ""}`; }).join(", ");
+    return `<div class="warn">${bold(`Kata **${r.word}** belum ada di kamus ini. Maksudmu: ${opts}? (Ini hanya tebakan ejaan, belum tentu artinya sama.)`)}</div>`;
+  }
+  return r.entries.map((e) => {
+    if (e.verified !== "yes") {
+      return `<div class="card"><span class="w">${esc(e.banjar)}</span><span class="badge">belum diverifikasi</span>
+        <div class="note">Kata ini ada di data, tetapi artinya belum diverifikasi penutur Kuala, jadi tidak ditampilkan.</div>
+        ${e.catatan ? `<div class="note">Catatan: ${esc(e.catatan)}</div>` : ""}</div>`;
+    }
+    if (e.dialek === "indonesia") {
+      const showNote = e.catatan && !e.catatan.startsWith("Penutur: kata bahasa Indonesia");
+      return `<div class="card"><span class="w">${esc(e.banjar)}</span><span class="badge">kata Indonesia</span>
+        <div>${esc(e.indonesia)}</div>
+        <div class="note">Ini kata bahasa Indonesia, bukan kata khas Banjar (menurut penutur Kuala).</div>
+        ${showNote ? `<div class="note">Catatan: ${esc(e.catatan)}</div>` : ""}</div>`;
+    }
+    const kuala = e.dialek !== "bukan kuala";
+    const ex = exampleOf(e);
+    return `<div class="card"><span class="w">${esc(e.banjar)}</span>
+      <span class="badge ${kuala ? "ok" : ""}">${kuala ? "Kuala, terverifikasi" : "bukan bentuk Kuala"}</span>
+      <div>${esc(e.indonesia)}</div>
+      ${e.catatan ? `<div class="note">Catatan: ${esc(e.catatan)}</div>` : ""}
+      ${ex ? `<div class="ex">${esc(ex)}</div>` : ""}</div>`;
+  }).join("");
+}
+
+/* ---- sentence breakdown, mirrors src/explain.py (no AI here) ---- */
+function renderSentence(text) {
+  const toks = tokens(text);
+  if (!toks.length) return `<div class="warn">Tulis satu kalimat Banjar dulu.</div>`;
+  let known = 0; const glosses = []; let items = "";
+  for (const t of toks) {
+    const r = find(t);
+    const ok = r.status === "found" ? r.entries.find((e) => e.verified === "yes") : null;
+    if (ok) {
+      known++; glosses.push(ok.indonesia);
+      items += `<li><strong>${esc(t)}</strong> = ${esc(ok.indonesia)}${ok.dialek === "indonesia" ? " (kata Indonesia)" : ""}</li>`;
+    } else if (r.status === "found") {
+      items += `<li class="unk"><strong>${esc(t)}</strong> = ada di data, belum diverifikasi</li>`;
+    } else {
+      items += `<li class="unk"><strong>${esc(t)}</strong> = belum ada di kamus</li>`;
+    }
+  }
+  let tail = `<div class="sum">Kamus mengenal ${known} dari ${toks.length} kata.</div>`;
+  if (known === toks.length) {
+    tail += `<div class="card">Terjemahan kasar (kata per kata): <strong>${esc(glosses.filter((g) => !g.startsWith("(")).join(" "))}</strong>
+      <div class="note">Ini terjemahan harfiah, susunan kalimatnya mungkin belum alami.</div></div>`;
+  } else {
+    tail += `<div class="note">Karena ada kata yang belum dikenal, saya tidak membuat terjemahan lengkap.</div>`;
+  }
+  return `<ul class="words">${items}</ul>${tail}`;
+}
+
+/* ---- word list ---- */
+function renderList(filter) {
+  const f = filter.trim().toLowerCase();
+  const rows = DATA.words.filter((e) => e.verified === "yes")
+    .filter((e) => !f || e.banjar.includes(f) || e.indonesia.toLowerCase().includes(f))
+    .sort((a, b) => a.banjar.localeCompare(b.banjar));
+  const body = rows.map((e) => `<tr><td><strong>${esc(e.banjar)}</strong></td><td>${esc(e.indonesia)}</td>
+    <td>${e.dialek === "indonesia" ? "kata Indonesia" : e.dialek === "bukan kuala" ? "bukan Kuala" : "Kuala"}</td></tr>`).join("");
+  $("o-daftar").innerHTML = `<table><thead><tr><th>Banjar</th><th>Indonesia</th><th>Jenis</th></tr></thead><tbody>${body ||
+    `<tr><td colspan="3">Tidak ada yang cocok.</td></tr>`}</tbody></table><p class="hint">${rows.length} kata terverifikasi.</p>`;
+}
+
+/* ---- wiring ---- */
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === b.dataset.tab));
+}));
+$("f-cari").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const v = $("q").value.trim();
+  $("o-cari").innerHTML = v.split(/\s+/).length > 1
+    ? `<div class="warn">Tulis satu kata saja dulu. Untuk kalimat, pakai tab "Jelaskan kalimat".</div>` : renderWord(find(v));
+});
+$("f-kalimat").addEventListener("submit", (ev) => { ev.preventDefault(); $("o-kalimat").innerHTML = renderSentence($("s").value); });
+$("filter").addEventListener("input", (ev) => renderList(ev.target.value));
+
+fetch("kamus.json").then((r) => r.json()).then((d) => { DATA = d; renderList(""); })
+  .catch(() => { $("o-cari").innerHTML = `<div class="warn">Data kamus tidak bisa dimuat. Coba muat ulang halaman.</div>`; });
+</script>
+</body>
+</html>

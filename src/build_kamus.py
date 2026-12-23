@@ -52,6 +52,7 @@ OVERRIDES = {
     # fourth round (2026-12-24)
     "situ":   {"catatan": "Penutur: kadang dipakai untuk menunjuk orang (seperti 'kamu'), dan bisa terdengar kasar. Kata ini juga ada di bahasa Jawa; menurut ingatan penutur, kemungkinan dibawa lewat orang Jawa dulu (belum dipastikan). Dipakai juga di Hulu."},
     "pas":    {"catatan": "Penutur: bisa berarti 'saat', atau sama seperti 'pas' dalam bahasa Indonesia, tergantung kalimat."},
+    "nyaman": {"indonesia": "enak / nyaman"},
 }
 
 # New entries the speaker gave in the follow-up.

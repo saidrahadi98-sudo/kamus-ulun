@@ -49,7 +49,9 @@ OVERRIDES = {
     "uma":    {"catatan": "Penutur: panggilan anak untuk ibu; 'mama' juga dipakai."},
     "lalu":   {"contoh_kuala": "nyaman lalu",
                 "catatan": "Penutur: dipakai setelah kata sifat, mis. 'nyaman lalu' = enak sekali."},
-
+    # fourth round (2026-12-24)
+    "situ":   {"catatan": "Penutur: kadang dipakai untuk menunjuk orang (seperti 'kamu'), dan bisa terdengar kasar. Kata ini juga ada di bahasa Jawa; menurut ingatan penutur, kemungkinan dibawa lewat orang Jawa dulu (belum dipastikan). Dipakai juga di Hulu."},
+    "pas":    {"catatan": "Penutur: bisa berarti 'saat', atau sama seperti 'pas' dalam bahasa Indonesia, tergantung kalimat."},
 }
 
 # New entries the speaker gave in the follow-up.
@@ -64,6 +66,12 @@ ADDITIONS = [
      "catatan": "Salah satu kata untuk 'cantik'; sinonim: bungas, langkar."},
     {"banjar": "langkar", "indonesia": "cantik", "dialek": "kuala", "verified": "yes",
      "catatan": "Salah satu kata untuk 'cantik'; sinonim: bungas, bengkeng."},
+    {"banjar": "badahuluan", "indonesia": "duluan", "dialek": "kuala", "verified": "yes",
+     "catatan": "Penutur: mis. 'ulun badahuluan' = saya duluan. Kata 'hulu' sendiri tidak berarti 'dulu'.",
+     "source": "penutur Kuala (pemilik proyek), 2026-12-24"},
+    {"banjar": "pabila", "indonesia": "jika / kapan", "dialek": "tidak tahu", "verified": "no",
+     "catatan": "", "catatan_penutur": "mungkin berarti 'jika / kapan', belum pasti",
+     "source": "penutur Kuala (pemilik proyek), 2026-12-24"},
 ]
 
 def clean(v):

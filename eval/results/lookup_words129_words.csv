@@ -1,0 +1,31 @@
+﻿kata,arti_penutur,status,arti_kamus,arti_cocok
+unda,Saya / Aku,found_verified,saya / aku,same
+nyawa,Kamu,not_found,,
+gasan,Untuk,not_found,,
+kawa,Bisa / Dapat,not_found,,
+hanyar,Baru,found_verified,baru,same
+dapur,Dapur,not_found,,
+ambil,Mengambil,not_found,,
+bakunjung,Bepergian / Jalan-jalan,not_found,,
+tuang,Menuang,suggestion_only,maybe: urang,
+langkar,Cantik,found_verified,cantik,same
+galuh,Panggilan anak perempuan,not_found,,
+nanang,Panggilan anak laki-laki,suggestion_only,maybe: nang,
+mama,Ibu,found_verified,mama / ibu (panggilan anak),same
+kayi,Kakek,suggestion_only,maybe: kai,
+ampih,Berhenti,not_found,,
+bepender,Berbicara,not_found,,
+catuk,Memukul dengan palu,not_found,,
+periksa,Memeriksa,not_found,,
+bakalahi,Berkelahi,not_found,,
+dangani,Menemani,not_found,,
+bakurinah,Dengan sengaja,not_found,,
+jumput,Mengambil,not_found,,
+mara,Marah,not_found,,
+nyaring,Keras / Lantang,not_found,,
+himung,Gembira,not_found,,
+kajing,Miring,not_found,,
+calap,Dalam,not_found,,
+mulik,Cantik / Elok rupa,suggestion_only,maybe: bulik,
+hamput,Lempar,not_found,,
+buhannya,mereka,not_found,,

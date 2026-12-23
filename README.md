@@ -4,6 +4,11 @@ A small **Banjarese (Banjar, Kuala dialect) dictionary and sentence explainer** 
 
 **Live demo:** https://saidrahadi98-sudo.github.io/kamus-ulun/ &nbsp;|&nbsp; Discord bot: `/arti` and `/terjemah`
 
+![Discord bot: word lookup and sentence breakdown](docs/img/bot-demo.png)
+![Website: word lookup](docs/img/website-cari-1.png)
+![Website: sentence breakdown](docs/img/website-kalimat.png)
+![Website: word list](docs/img/website-daftar.png)
+
 <!-- screenshots: add docs/img/bot-arti.png, docs/img/bot-terjemah.png, docs/img/website.png (crop out your Discord display name) -->
 
 ## Why this exists
